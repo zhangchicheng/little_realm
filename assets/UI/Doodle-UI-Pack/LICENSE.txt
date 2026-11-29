@@ -1,0 +1,33 @@
+DOODLE UI PACK - CUSTOM GAME ASSET LICENSE
+
+SCOPE
+In this license, "artwork" includes the accompanying example and helper files;
+separately licensed material, including the Pangolin font, remains under its
+own license.
+
+PERMITTED USE
+You may use, copy, resize and modify this artwork in personal and commercial
+games and applications. You may distribute the artwork as part of your finished
+game or application, including paid projects and projects with in-game purchases.
+You may share the assets with collaborators or clients working on that project.
+
+STANDALONE ASSET RESALE
+You may not sell or offer this artwork as standalone assets, an asset pack,
+an asset-store product, a stock library or a competing resource download.
+This restriction also applies to modified, recolored, resized and repackaged
+versions. Selling a finished game or application that uses the artwork is allowed.
+
+ATTRIBUTION
+Credit is optional. No attribution or link is required.
+
+WARRANTY
+The assets are provided "as is", without warranty of any kind. To the extent
+permitted by applicable law, the distributor is not liable for losses arising
+from use of the assets.
+
+This is a custom asset license, not CC0 or a public-domain dedication.
+
+SEPARATE FONT LICENSE
+The included Pangolin font is covered by its own SIL Open Font License in
+fonts/OFL.txt. The artwork license above does not replace or restrict that font
+license.

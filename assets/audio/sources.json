@@ -1,0 +1,63 @@
+{
+  "reviewed_on": "2026-11-10",
+  "status": "The supplied background music, arrow.wav and sword.wav are integrated. Walking sounds are not connected yet.",
+  "verification": "Candidate sources and licenses checked against publisher listings; supplied music and combat WAVs verified by decoding. The source and license of arrow.wav and sword.wav were not supplied. No listening assessment has been performed.",
+  "sources": [
+    {
+      "purpose": "Settlement background music",
+      "title": "Medieval: The Bard's Tale",
+      "author": "RandomMind",
+      "url": "https://opengameart.org/content/medieval-the-bards-tale",
+      "license": "CC0",
+      "listed_loop_file": "Loop_The_Bards_Tale.wav",
+      "notes": "Supplied loop version plays at 22% volume with an initial two-second fade. M toggles mute; simulation pause/speed and save/load do not restart the music.",
+      "local_file": "Loop_The_Bards_Tale.wav",
+      "integrated": true
+    },
+    {
+      "purpose": "Archer and tower arrow release",
+      "title": "User-supplied arrow sound",
+      "local_file": "arrow.wav",
+      "license": "Unspecified",
+      "integrated": true,
+      "notes": "Plays when an arrow is released. View attenuation, same-kind rate limiting and a shared four-voice limit apply. Original WAV is unchanged."
+    },
+    {
+      "purpose": "Knight and enemy melee contact",
+      "title": "User-supplied sword sound",
+      "local_file": "sword.wav",
+      "license": "Unspecified",
+      "integrated": true,
+      "notes": "Plays when an in-range melee strike lands after windup. Does not play for cancelled or out-of-reach strikes. Original WAV is unchanged."
+    },
+    {
+      "purpose": "Walking and movement foley",
+      "title": "RPG Audio",
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/rpg-audio",
+      "license": "CC0",
+      "listed_file_count": 50,
+      "notes": "Publisher tags include footstep, weapon and foley. Choose several footstep variants after auditioning."
+    },
+    {
+      "purpose": "Melee swings and metal impacts",
+      "title": "RPG Sound Pack",
+      "author": "artisticdude",
+      "url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0",
+      "listed_file_count": 95,
+      "notes": "WAV pack. Publisher lists three weapon swing sounds and five sword unsheathe/clash sounds. Use distinct cues for swings and actual impacts.",
+      "local_directory": "rpg_sound_pack/RPG Sound Pack",
+      "integrated": false
+    },
+    {
+      "purpose": "Bow draw, release and arrow flight",
+      "title": "Medieval sound effects - Weapon Textures",
+      "author": "Ben Jaszczak and Brian Nelson",
+      "url": "https://opengameart.org/content/medieval-sound-effects-weapon-textures",
+      "license": "CC0",
+      "notes": "Publisher lists English Longbow Draw, Nock Arrow and Shoot, plus recurve arrow approach/pass and crossbow effects. Download only the needed cues from the two large archives."
+    }
+  ],
+  "updated_on": "2026-11-11"
+}
