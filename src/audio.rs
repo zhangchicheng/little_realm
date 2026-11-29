@@ -11,11 +11,11 @@ use rodio::{
 };
 use std::{fs::File, io::BufReader, path::PathBuf, time::Duration};
 
-pub const TRACK: &str = "Loop_The_Bards_Tale.wav";
+pub const TRACK: &str = "audio/music/bards_tale.wav";
 const VOLUME: f32 = 0.22;
 const FADE_IN: Duration = Duration::from_secs(2);
 type MusicSource = LoopedDecoder<BufReader<File>>;
-const EFFECT_PATHS: [&str; 2] = ["arrow.wav", "sword.wav"];
+const EFFECT_PATHS: [&str; 2] = ["audio/effects/arrow.wav", "audio/effects/sword.wav"];
 const MAX_VOICES: usize = 4;
 
 #[derive(Resource, Default)]

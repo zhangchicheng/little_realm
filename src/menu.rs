@@ -8,15 +8,15 @@ use crate::{
 };
 use bevy::{camera::visibility::RenderLayers, prelude::*, sprite::Anchor, window::PrimaryWindow};
 
-pub const TRANSITION: &str = "UI/UI_screens_transition.png";
+pub const TRANSITION: &str = "ui/transitions/clouds.png";
 const SAVE_PATH: &str = "saves/greybrook.json";
 const CLOSE_SECONDS: f32 = 0.95;
 const COVERED_SECONDS: f32 = 0.20;
 const OPEN_SECONDS: f32 = 1.05;
 const SOURCE_SCALE: f32 = 1.;
 pub const COVER_CHARACTER_SOURCES: [&str; 2] = [
-    "Characters/Builder/chr_builder_idle.png",
-    "Characters/Builder/chr_builder_run_downward.png",
+    "characters/builder/idle.png",
+    "characters/builder/run_downward.png",
 ];
 const BASELINE: f32 = -35.;
 const CLOUD_SIZE: UVec2 = UVec2::new(1920, 800);

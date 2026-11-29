@@ -81,16 +81,16 @@ fn building_action_anchor(cell: Cell, map: &MapView, window: Vec2) -> Option<Vec
         (anchor.y - 48.).clamp(-half.y + 166., half.y - 126.),
     ))
 }
-const GRID_GREY: &str = "UI/Grid/UI_icon_grid_grey.png";
-const GRID_YELLOW: &str = "UI/Grid/UI_icon_grid_yellow.png";
-const BUILD_TOGGLE: &str = "UI/role_glyphs/civil.png";
-const RECRUIT_KNIGHT: &str = "UI/role_glyphs/melee.png";
-const RECRUIT_ARCHER: &str = "UI/role_glyphs/ranged.png";
-const BUILD_PANEL_NORMAL: &str = "UI/Doodle-UI-Pack/assets/buttons/capsule/paper/normal.png";
-const BUILD_PANEL_HOVER: &str = "UI/Doodle-UI-Pack/assets/buttons/capsule/paper/hover.png";
-const BUILD_PANEL_PRESSED: &str = "UI/Doodle-UI-Pack/assets/buttons/capsule/paper/pressed.png";
-const UPGRADE_ICON: &str = "UI/Doodle-UI-Pack/assets/glyphs/up.png";
-const COST_PAPER: &str = "UI/Doodle-UI-Pack/assets/inputs/normal.png";
+const GRID_GREY: &str = "ui/grid/grey.png";
+const GRID_YELLOW: &str = "ui/grid/yellow.png";
+const BUILD_TOGGLE: &str = "ui/role_glyphs/civil.png";
+const RECRUIT_KNIGHT: &str = "ui/role_glyphs/melee.png";
+const RECRUIT_ARCHER: &str = "ui/role_glyphs/ranged.png";
+const BUILD_PANEL_NORMAL: &str = "ui/buttons/paper/normal.png";
+const BUILD_PANEL_HOVER: &str = "ui/buttons/paper/hover.png";
+const BUILD_PANEL_PRESSED: &str = "ui/buttons/paper/pressed.png";
+const UPGRADE_ICON: &str = "ui/glyphs/up.png";
+const COST_PAPER: &str = "ui/panels/paper.png";
 const COST_PAPER_PADDING: Vec2 = Vec2::new(24., 14.);
 /// Every solid sprite is sorted by its ground contact, never by its image
 /// center or object category. Higher ground Y is farther from the viewer.
@@ -107,11 +107,11 @@ pub fn uniso(p: Vec2) -> Option<Cell> {
     c.inside().then_some(c)
 }
 
-const RIVER_BASIC: &str = "Environment/Terrain/River/env_river_basics.png";
-const RIVER_ADVANCED: &str = "Environment/Terrain/River/env_river_adv.png";
-const RIVER_BRIDGES: &str = "Environment/Terrain/River/env_river_extra.png";
-const MOUNTAIN_A: &str = "Environment/Terrain/Mountains/env_mountains_a.png";
-const MOUNTAIN_B: &str = "Environment/Terrain/Mountains/env_mountains_b.png";
+const RIVER_BASIC: &str = "terrain/river/basic.png";
+const RIVER_ADVANCED: &str = "terrain/river/advanced.png";
+const RIVER_BRIDGES: &str = "terrain/river/bridges.png";
+const MOUNTAIN_A: &str = "terrain/mountains/a.png";
+const MOUNTAIN_B: &str = "terrain/mountains/b.png";
 
 // Small ridges break up the outer woodland, clear of streams, the playable
 // boundary and the two-cell approach strip used by arriving enemies.
@@ -233,30 +233,12 @@ fn river_transform(connections: u8, ground: Vec2) -> Transform {
 }
 pub(crate) fn building_clip(kind: BuildingKind, _level: u32) -> Option<Clip> {
     let (path, frames) = match kind {
-        BuildingKind::Keep => (
-            "Environment/Buildings/Castle Big/env_buildings_castle_big_animated.png",
-            3,
-        ),
-        BuildingKind::Depot => (
-            "Environment/Buildings/Castle Small/env_buildings_castle_small_animated.png",
-            3,
-        ),
-        BuildingKind::Lumber => (
-            "Environment/Buildings/House Small/env_buildings_house_small_animated.png",
-            6,
-        ),
-        BuildingKind::Farm => (
-            "Environment/Buildings/Mill/env_buildings_farm_animated.png",
-            4,
-        ),
-        BuildingKind::Quarry => (
-            "Environment/Buildings/Village/env_buildings_village_animated.png",
-            6,
-        ),
-        BuildingKind::House => (
-            "Environment/Buildings/House Big/env_buildings_house_big_animated.png",
-            6,
-        ),
+        BuildingKind::Keep => ("buildings/castle_big/animated.png", 3),
+        BuildingKind::Depot => ("buildings/castle_small/animated.png", 3),
+        BuildingKind::Lumber => ("buildings/house_small/animated.png", 6),
+        BuildingKind::Farm => ("buildings/mill/animated.png", 4),
+        BuildingKind::Quarry => ("buildings/village/animated.png", 6),
+        BuildingKind::House => ("buildings/house_big/animated.png", 6),
         BuildingKind::Tower => return None,
     };
     Some(Clip::strip(path, 256, frames, 5.))
@@ -375,12 +357,7 @@ fn foliage_clip(cell: Cell) -> Option<Clip> {
             if ![Cell(4, 4), Cell(7, 4), Cell(3, 9)].contains(&cell)
                 && (cell.0 * 7 + cell.1 * 3) % 4 == 0 =>
         {
-            Some(Clip::strip(
-                "Environment/Terrain/Grass/env_grass_a.png",
-                128,
-                4,
-                4.,
-            ))
+            Some(Clip::strip("terrain/grass/a.png", 128, 4, 4.))
         }
         _ => None,
     }
@@ -1074,7 +1051,7 @@ pub fn setup(
     let mut paths = vec![
         crate::menu::TRANSITION,
         crate::palette::SOURCE,
-        "UI/Cursor/UI_cursor_default.png",
+        "ui/cursor/default.png",
         GRID_GREY,
         GRID_YELLOW,
         BUILD_TOGGLE,
@@ -1088,47 +1065,47 @@ pub fn setup(
         RIVER_BASIC,
         RIVER_ADVANCED,
         RIVER_BRIDGES,
-        "Environment/Terrain/Main/env_terrain_main.png",
-        "Environment/Terrain/Main/env_terrain_water.png",
-        "Environment/Terrain/Trees/env_trees_pines.png",
-        "Environment/Terrain/Trees/env_trees_oaks.png",
-        "Environment/Terrain/Trees/env_trees_pines_animated.png",
-        "Environment/Terrain/Trees/env_trees_oaks_animated.png",
+        "terrain/ground/main.png",
+        "terrain/ground/water.png",
+        "terrain/trees/pines.png",
+        "terrain/trees/oaks.png",
+        "terrain/trees/pines_animated.png",
+        "terrain/trees/oaks_animated.png",
         MOUNTAIN_A,
         MOUNTAIN_B,
-        "Environment/Terrain/Grass/env_grass_a.png",
-        "Environment/Terrain/Grass/env_grass_b.png",
-        "Environment/Terrain/Hills/env_hills_a.png",
-        "Environment/Terrain/Wheat/env_wheat_a.png",
-        "Environment/Terrain/Wheat/env_wheat_a_animated.png",
-        "Environment/Terrain/Sheep/env_sheep_idle.png",
-        "Characters/Builder/chr_builder.png",
-        "Characters/Builder/chr_builder_idle.png",
-        "Characters/Builder/chr_builder_idle_back.png",
-        "Characters/Builder/chr_builder_run_downward.png",
-        "Characters/Builder/chr_builder_run_upward.png",
-        "Characters/Enemy/chr_enemy_run_downward.png",
-        "Characters/Enemy/chr_enemy_run_upward.png",
-        "Characters/Enemy/chr_enemy_attack.png",
-        "Characters/Enemy/chr_enemy_attack_back.png",
-        "Characters/Enemy/chr_enemy_idle.png",
-        "Characters/Enemy/chr_enemy_idle_back.png",
-        "Characters/Knight/chr_knight_run_upward.png",
-        "Characters/Knight/chr_knight_run_backward.png",
-        "Characters/Knight/chr_knight_attack.png",
-        "Characters/Knight/chr_knight_attack_back.png",
-        "Characters/Knight/chr_knight_idle_back.png",
-        "Characters/Knight/chr_knight_idle.png",
-        "Characters/Archer/chr_archer_idle.png",
-        "Characters/Archer/chr_archer_idle_back.png",
-        "Characters/Archer/chr_archer_attack.png",
-        "Characters/Archer/chr_archer_attack_back.png",
-        "UI/Icons/UI_icon_resources_wood.png",
-        "UI/Icons/UI_icon_resources_wheat.png",
-        "UI/Icons/UI_icon_resources_stone.png",
-        "UI/Icons/UI_icon_hammer.png",
-        "UI/Icons/UI_icon_sword.png",
-        "UI/Icons/UI_icon_bow.png",
+        "terrain/grass/a.png",
+        "terrain/grass/b.png",
+        "terrain/hills/a.png",
+        "terrain/wheat/a.png",
+        "terrain/wheat/a_animated.png",
+        "terrain/sheep/idle.png",
+        "characters/builder/default.png",
+        "characters/builder/idle.png",
+        "characters/builder/idle_back.png",
+        "characters/builder/run_downward.png",
+        "characters/builder/run_upward.png",
+        "characters/enemy/run_downward.png",
+        "characters/enemy/run_upward.png",
+        "characters/enemy/attack.png",
+        "characters/enemy/attack_back.png",
+        "characters/enemy/idle.png",
+        "characters/enemy/idle_back.png",
+        "characters/knight/run_upward.png",
+        "characters/knight/run_backward.png",
+        "characters/knight/attack.png",
+        "characters/knight/attack_back.png",
+        "characters/knight/idle_back.png",
+        "characters/knight/idle.png",
+        "characters/archer/idle.png",
+        "characters/archer/idle_back.png",
+        "characters/archer/attack.png",
+        "characters/archer/attack_back.png",
+        "ui/icons/wood.png",
+        "ui/icons/wheat.png",
+        "ui/icons/stone.png",
+        "ui/icons/hammer.png",
+        "ui/icons/sword.png",
+        "ui/icons/bow.png",
     ];
     for kind in [
         BuildingKind::Keep,
@@ -1154,14 +1131,14 @@ pub fn setup(
         }
     }
     let mut art = Art {
-        font: assets.load("fonts/Marginally Hopeful & Webdings/Marginally_Hopeful.ttf"),
+        font: assets.load("fonts/marginally_hopeful.ttf"),
         // HUD labels use glyphs present in the main face. Retain a fallback
         // for unexpected characters in external error messages.
-        fallback_font: assets.load("fonts/DejaVuSans.ttf"),
+        fallback_font: assets.load("fonts/dejavu_sans.ttf"),
         images: paths
             .into_iter()
             .map(|s| {
-                let repeat = s == "Environment/Terrain/Main/env_terrain_main.png";
+                let repeat = s == "terrain/ground/main.png";
                 (
                     s.to_owned(),
                     assets
@@ -1197,7 +1174,7 @@ pub fn setup(
             .insert(format!("{path}#cover"), images.reserve_handle());
     }
     commands.spawn((
-        Sprite::from_image(art.image("UI/Cursor/UI_cursor_default.png")),
+        Sprite::from_image(art.image("ui/cursor/default.png")),
         Transform::from_xyz(0., 0., 200.),
         Anchor::TOP_LEFT,
         RenderLayers::layer(1),
@@ -1211,7 +1188,7 @@ pub fn setup(
         commands.spawn((
             Mesh2d(background.clone()),
             MeshMaterial2d(materials.add(ColorMaterial {
-                texture: Some(art.image("Environment/Terrain/Main/env_terrain_main.png")),
+                texture: Some(art.image("terrain/ground/main.png")),
                 uv_transform: Affine2::from_translation(offset)
                     * Affine2::from_scale(Vec2::new(2400. / 104., 1600. / 52.)),
                 ..default()
@@ -1235,7 +1212,7 @@ pub fn setup(
     // Open woodland and small ridges surround the playable board. These cells
     // are scenery only; the existing map boundary still controls construction.
     let forest_ground = materials.add(ColorMaterial {
-        texture: Some(art.image("Environment/Terrain/Main/env_terrain_main.png")),
+        texture: Some(art.image("terrain/ground/main.png")),
         ..default()
     });
     for x in -14..=MAP_SIZE + 14 {
@@ -1334,7 +1311,7 @@ pub fn setup(
             commands.spawn((
                 Mesh2d(diamond.clone()),
                 MeshMaterial2d(materials.add(ColorMaterial {
-                    texture: Some(art.image("Environment/Terrain/Main/env_terrain_main.png")),
+                    texture: Some(art.image("terrain/ground/main.png")),
                     ..default()
                 })),
                 Transform::from_translation(p.extend(-20.)),
@@ -1412,11 +1389,9 @@ pub fn setup(
             let path = foliage.map(|clip| clip.path).or(match land {
                 Land::Stone => Some(if x % 2 == 0 { MOUNTAIN_A } else { MOUNTAIN_B }),
                 Land::Meadow if [Cell(4, 4), Cell(7, 4), Cell(3, 9)].contains(&cell) => {
-                    Some("Environment/Terrain/Hills/env_hills_a.png")
+                    Some("terrain/hills/a.png")
                 }
-                Land::Meadow if (x * 7 + y * 3) % 4 == 0 => {
-                    Some("Environment/Terrain/Grass/env_grass_a.png")
-                }
+                Land::Meadow if (x * 7 + y * 3) % 4 == 0 => Some("terrain/grass/a.png"),
                 _ => None,
             });
             if let Some(path) = path {
@@ -1559,9 +1534,9 @@ fn setup_hud(c: &mut Commands, a: &Art) {
     );
     // Use matching 128px icon frames at one HUD size; scene art keeps ART_SCALE.
     for (i, (path, kind)) in [
-        ("UI/Icons/UI_icon_resources_wood.png", Label::Wood),
-        ("UI/Icons/UI_icon_resources_wheat.png", Label::Food),
-        ("UI/Icons/UI_icon_resources_stone.png", Label::Stone),
+        ("ui/icons/wood.png", Label::Wood),
+        ("ui/icons/wheat.png", Label::Food),
+        ("ui/icons/stone.png", Label::Stone),
     ]
     .into_iter()
     .enumerate()
@@ -1581,7 +1556,7 @@ fn setup_hud(c: &mut Commands, a: &Art) {
     icon(
         c,
         a,
-        "UI/Icons/UI_icon_hammer.png",
+        "ui/icons/hammer.png",
         Vec2::new(-145., TOP_ROW_Y),
         HUD_ICON_SIZE,
         2,
@@ -1674,16 +1649,8 @@ fn setup_hud(c: &mut Commands, a: &Art) {
         ));
     }
     for (kind, path, counter) in [
-        (
-            TroopKind::Knight,
-            "UI/Icons/UI_icon_sword.png",
-            Label::Knights,
-        ),
-        (
-            TroopKind::Archer,
-            "UI/Icons/UI_icon_bow.png",
-            Label::Archers,
-        ),
+        (TroopKind::Knight, "ui/icons/sword.png", Label::Knights),
+        (TroopKind::Archer, "ui/icons/bow.png", Label::Archers),
     ] {
         // Read-only troop counts: all recruitment lives in the lower-left row.
         let p = troop_counter_position(kind);
@@ -1877,27 +1844,27 @@ pub fn sync_actors(
         let (path, frames) = if e.attack.is_some() {
             (
                 if back {
-                    "Characters/Enemy/chr_enemy_attack_back.png"
+                    "characters/enemy/attack_back.png"
                 } else {
-                    "Characters/Enemy/chr_enemy_attack.png"
+                    "characters/enemy/attack.png"
                 },
                 10,
             )
         } else if e.moving {
             (
                 if back {
-                    "Characters/Enemy/chr_enemy_run_upward.png"
+                    "characters/enemy/run_upward.png"
                 } else {
-                    "Characters/Enemy/chr_enemy_run_downward.png"
+                    "characters/enemy/run_downward.png"
                 },
                 8,
             )
         } else {
             (
                 if back {
-                    "Characters/Enemy/chr_enemy_idle_back.png"
+                    "characters/enemy/idle_back.png"
                 } else {
-                    "Characters/Enemy/chr_enemy_idle.png"
+                    "characters/enemy/idle.png"
                 },
                 4,
             )
@@ -1930,9 +1897,9 @@ pub fn sync_actors(
                 if guard.attack.is_some() {
                     (
                         if back {
-                            "Characters/Archer/chr_archer_attack_back.png"
+                            "characters/archer/attack_back.png"
                         } else {
-                            "Characters/Archer/chr_archer_attack.png"
+                            "characters/archer/attack.png"
                         },
                         9,
                     )
@@ -1941,9 +1908,9 @@ pub fn sync_actors(
                     // cycle while moving rather than substituting another troop.
                     (
                         if back {
-                            "Characters/Archer/chr_archer_idle_back.png"
+                            "characters/archer/idle_back.png"
                         } else {
-                            "Characters/Archer/chr_archer_idle.png"
+                            "characters/archer/idle.png"
                         },
                         4,
                     )
@@ -1953,27 +1920,27 @@ pub fn sync_actors(
                 if guard.attack.is_some() {
                     (
                         if back {
-                            "Characters/Knight/chr_knight_attack_back.png"
+                            "characters/knight/attack_back.png"
                         } else {
-                            "Characters/Knight/chr_knight_attack.png"
+                            "characters/knight/attack.png"
                         },
                         10,
                     )
                 } else if guard.moving {
                     (
                         if back {
-                            "Characters/Knight/chr_knight_run_upward.png"
+                            "characters/knight/run_upward.png"
                         } else {
-                            "Characters/Knight/chr_knight_run_backward.png"
+                            "characters/knight/run_backward.png"
                         },
                         8,
                     )
                 } else {
                     (
                         if back {
-                            "Characters/Knight/chr_knight_idle_back.png"
+                            "characters/knight/idle_back.png"
                         } else {
-                            "Characters/Knight/chr_knight_idle.png"
+                            "characters/knight/idle.png"
                         },
                         4,
                     )
@@ -2005,12 +1972,12 @@ pub fn sync_actors(
             key: ActorKey(4, casualty.id),
             pos: iso(casualty.pos) + Vec2::Y * ACTOR_FOOT_OFFSET,
             path: match (casualty.kind, back) {
-                (Some(TroopKind::Knight), false) => "Characters/Knight/chr_knight_idle.png",
-                (Some(TroopKind::Knight), true) => "Characters/Knight/chr_knight_idle_back.png",
-                (Some(TroopKind::Archer), false) => "Characters/Archer/chr_archer_idle.png",
-                (Some(TroopKind::Archer), true) => "Characters/Archer/chr_archer_idle_back.png",
-                (None, false) => "Characters/Enemy/chr_enemy_idle.png",
-                (None, true) => "Characters/Enemy/chr_enemy_idle_back.png",
+                (Some(TroopKind::Knight), false) => "characters/knight/idle.png",
+                (Some(TroopKind::Knight), true) => "characters/knight/idle_back.png",
+                (Some(TroopKind::Archer), false) => "characters/archer/idle.png",
+                (Some(TroopKind::Archer), true) => "characters/archer/idle_back.png",
+                (None, false) => "characters/enemy/idle.png",
+                (None, true) => "characters/enemy/idle_back.png",
             },
             frame: 0,
             rotation: -(casualty.age / 0.35).min(1.) * std::f32::consts::FRAC_PI_2,
@@ -2025,10 +1992,10 @@ pub fn sync_actors(
             key: ActorKey(2, civilian.id),
             pos: iso(civilian.pos) + Vec2::Y * ACTOR_FOOT_OFFSET,
             path: match (idle, back) {
-                (true, false) => "Characters/Builder/chr_builder_idle.png",
-                (true, true) => "Characters/Builder/chr_builder_idle_back.png",
-                (false, false) => "Characters/Builder/chr_builder_run_downward.png",
-                (false, true) => "Characters/Builder/chr_builder_run_upward.png",
+                (true, false) => "characters/builder/idle.png",
+                (true, true) => "characters/builder/idle_back.png",
+                (false, false) => "characters/builder/run_downward.png",
+                (false, true) => "characters/builder/run_upward.png",
             },
             frame: (frame + civilian.id as usize) % if idle { 4 } else { 8 },
             rotation: 0.,
@@ -2048,7 +2015,7 @@ pub fn sync_actors(
         poses.push(Pose {
             key: ActorKey(3, id as u64),
             pos: iso(pos) + Vec2::Y * ACTOR_FOOT_OFFSET,
-            path: "Environment/Terrain/Sheep/env_sheep_idle.png",
+            path: "terrain/sheep/idle.png",
             frame: (frame / 3 + id) % 4,
             rotation: 0.,
             flip: id % 2 == 1,
@@ -3291,11 +3258,11 @@ mod tests {
             images: HashMap::new(),
         };
         for directory in [
-            "Characters/Builder",
-            "Characters/Knight",
-            "Characters/Archer",
-            "Characters/Enemy",
-            "Environment/Terrain/Sheep",
+            "characters/builder",
+            "characters/knight",
+            "characters/archer",
+            "characters/enemy",
+            "terrain/sheep",
         ] {
             for entry in std::fs::read_dir(root.join(directory)).unwrap() {
                 let path = entry.unwrap().path();
@@ -3396,13 +3363,13 @@ mod tests {
                         (_, _, true) => "idle_back",
                         (_, _, false) => "idle",
                     };
-                    let prefix = format!("Characters/{family}/chr_{}", family.to_lowercase());
-                    assert_actor_facing(&mut app, key, &format!("{prefix}_{clip}.png"), flip_x);
+                    let prefix = format!("characters/{}", family.to_lowercase());
+                    assert_actor_facing(&mut app, key, &format!("{prefix}/{clip}.png"), flip_x);
                     let idle = if back { "idle_back" } else { "idle" };
                     assert_actor_facing(
                         &mut app,
                         ActorKey(4, index as u64),
-                        &format!("{prefix}_{idle}.png"),
+                        &format!("{prefix}/{idle}.png"),
                         flip_x,
                     );
                 }
@@ -3436,7 +3403,7 @@ mod tests {
                 assert_actor_facing(
                     &mut app,
                     ActorKey(2, id),
-                    &format!("Characters/Builder/chr_builder_{clip}.png"),
+                    &format!("characters/builder/{clip}.png"),
                     flip_x,
                 );
             }
@@ -3461,13 +3428,13 @@ mod tests {
         game.guards[0].hp = 60.;
         let ids = [game.guards[0].id, game.guards[1].id];
         let mut paths = vec![
-            "Characters/Knight/chr_knight_idle.png",
-            "Characters/Knight/chr_knight_idle_back.png",
-            "Characters/Builder/chr_builder_idle.png",
-            "Characters/Builder/chr_builder_idle_back.png",
-            "Characters/Builder/chr_builder_run_downward.png",
-            "Characters/Builder/chr_builder_run_upward.png",
-            "Environment/Terrain/Sheep/env_sheep_idle.png",
+            "characters/knight/idle.png",
+            "characters/knight/idle_back.png",
+            "characters/builder/idle.png",
+            "characters/builder/idle_back.png",
+            "characters/builder/run_downward.png",
+            "characters/builder/run_upward.png",
+            "terrain/sheep/idle.png",
         ];
         for building in &game.buildings {
             paths.push(building.kind.image(building.level));

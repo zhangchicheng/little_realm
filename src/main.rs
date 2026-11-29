@@ -1725,7 +1725,7 @@ mod tests {
                 ..default()
             })
             .add_systems(Update, (simulate, view::animate_environment).chain());
-        let clip = Clip::river("Environment/Terrain/River/env_river_basics.png", 0);
+        let clip = Clip::river("terrain/river/basic.png", 0);
         let entity = app
             .world_mut()
             .spawn((Sprite::default(), Flipbook { clip, offset: 0. }))

@@ -1,0 +1,36 @@
+{
+  "reviewed_on": "2026-11-10",
+  "status": "The supplied background music, arrow.wav and sword.wav are integrated. Walking sounds are not connected yet.",
+  "verification": "Candidate sources and licenses checked against publisher listings; supplied music and combat WAVs verified by decoding. The source and license of arrow.wav and sword.wav were not supplied. No listening assessment has been performed.",
+  "sources": [
+    {
+      "purpose": "Settlement background music",
+      "title": "Medieval: The Bard's Tale",
+      "author": "RandomMind",
+      "url": "https://opengameart.org/content/medieval-the-bards-tale",
+      "license": "CC0",
+      "listed_loop_file": "Loop_The_Bards_Tale.wav",
+      "notes": "Supplied loop version plays at 22% volume with an initial two-second fade. M toggles mute; simulation pause/speed and save/load do not restart the music.",
+      "local_file": "assets/audio/music/bards_tale.wav",
+      "integrated": true
+    },
+    {
+      "purpose": "Archer and tower arrow release",
+      "title": "User-supplied arrow sound",
+      "local_file": "assets/audio/effects/arrow.wav",
+      "license": "Unspecified",
+      "integrated": true,
+      "notes": "Plays when an arrow is released. View attenuation, same-kind rate limiting and a shared four-voice limit apply. Original WAV is unchanged."
+    },
+    {
+      "purpose": "Knight and enemy melee contact",
+      "title": "User-supplied sword sound",
+      "local_file": "assets/audio/effects/sword.wav",
+      "license": "Unspecified",
+      "integrated": true,
+      "notes": "Plays when an in-range melee strike lands after windup. Does not play for cancelled or out-of-reach strikes. Original WAV is unchanged."
+    }
+  ],
+  "updated_on": "2026-11-11",
+  "local_paths_relative_to": "project_root"
+}

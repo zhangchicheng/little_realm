@@ -47,9 +47,9 @@ impl Clip {
         };
         Self {
             path: if pine {
-                "Environment/Terrain/Trees/env_trees_pines_animated.png"
+                "terrain/trees/pines_animated.png"
             } else {
-                "Environment/Terrain/Trees/env_trees_oaks_animated.png"
+                "terrain/trees/oaks_animated.png"
             },
             frame_size: size,
             origin: UVec2::ZERO,
@@ -64,7 +64,7 @@ impl Clip {
         // An isolated stalk, including its sway and shadow in all four frames.
         // Dense fields reuse these source pixels at the same scale as all art.
         Self {
-            path: "Environment/Terrain/Wheat/env_wheat_b_animated.png",
+            path: "terrain/wheat/b_animated.png",
             frame_size: UVec2::new(36, 56),
             origin: UVec2::ZERO,
             stride: UVec2::new(256, 128),

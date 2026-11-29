@@ -3,11 +3,8 @@
 /screenshots/
 *.log
 /dist/
-/web/
-/tools/
-/src/audio_web.rs
-/src/browser.rs
 /exports/
+/archive/
 __pycache__/
 *.py[cod]
 .directory

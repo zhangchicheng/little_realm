@@ -578,13 +578,13 @@ impl BuildingKind {
     }
     pub fn image(self, _level: u32) -> &'static str {
         match self {
-            Self::Keep => "Environment/Buildings/Castle Big/env_buildings_castle_big.png",
-            Self::Depot => "Environment/Buildings/Castle Small/env_buildings_castle_small.png",
-            Self::Lumber => "Environment/Buildings/House Small/env_buildings_house_small.png",
-            Self::Farm => "Environment/Buildings/Mill/env_buildings_mill.png",
-            Self::Quarry => "Environment/Buildings/Village/env_buildings_village.png",
-            Self::House => "Environment/Buildings/House Big/env_buildings_house_big.png",
-            Self::Tower => "Environment/Buildings/Tower/env_buildings_tower.png",
+            Self::Keep => "buildings/castle_big/static.png",
+            Self::Depot => "buildings/castle_small/static.png",
+            Self::Lumber => "buildings/house_small/static.png",
+            Self::Farm => "buildings/mill/static.png",
+            Self::Quarry => "buildings/village/static.png",
+            Self::House => "buildings/house_big/static.png",
+            Self::Tower => "buildings/tower/static.png",
         }
     }
 }

@@ -4,7 +4,7 @@ use crate::view::Art;
 use bevy::{prelude::*, render::render_resource::TextureFormat};
 use std::collections::HashSet;
 
-pub const SOURCE: &str = "japanese-woodblock-32x.png";
+pub const SOURCE: &str = "palettes/japanese_woodblock.png";
 type Rgb = [u8; 3];
 const SWATCH_SIZE: u32 = 32;
 // Twelve 32px swatches from the supplied palette, in their original order.
@@ -60,15 +60,15 @@ enum Style {
 }
 impl Style {
     fn for_path(path: &str) -> Self {
-        if path.starts_with("UI/roles/") {
+        if path.starts_with("ui/roles/") {
             Self::Role
-        } else if path.starts_with("Characters/Enemy/") {
+        } else if path.starts_with("characters/enemy/") {
             Self::Enemy
-        } else if path.starts_with("Characters/Knight/") {
+        } else if path.starts_with("characters/knight/") {
             Self::Knight
-        } else if path.starts_with("Characters/Archer/") {
+        } else if path.starts_with("characters/archer/") {
             Self::Archer
-        } else if path.starts_with("Characters/Builder/") {
+        } else if path.starts_with("characters/builder/") {
             Self::Worker
         } else {
             Self::Monochrome
@@ -256,7 +256,7 @@ mod tests {
     fn actual_enemy_sheets_are_grayscale_and_recolor_from_the_shared_fill_level() {
         use bevy::image::{CompressedImageFormats, ImageSampler, ImageType};
         let directory =
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/Characters/Enemy");
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/characters/enemy");
         let mut checked = 0;
         for entry in std::fs::read_dir(directory).unwrap() {
             let path = entry.unwrap().path();
@@ -355,9 +355,9 @@ mod tests {
         let path = crate::animation::Clip::tree(true).path;
         let source = images.reserve_handle();
         let role_paths = [
-            "UI/roles/unit role MELEE.png",
-            "UI/roles/unit role RANGED.png",
-            "UI/roles/unit role CIVIL.png",
+            "ui/roles/melee.png",
+            "ui/roles/ranged.png",
+            "ui/roles/civil.png",
         ];
         let actor_path = crate::menu::COVER_CHARACTER_SOURCES[0];
         let actor = images.add(load(actor_path));
@@ -446,16 +446,13 @@ mod tests {
     fn animation_sheets_and_static_previews_share_the_same_colors() {
         for (still, sheet) in [
             (
-                "Environment/Buildings/House Small/env_buildings_house_small.png",
-                "Environment/Buildings/House Small/env_buildings_house_small_animated.png",
+                "buildings/house_small/static.png",
+                "buildings/house_small/animated.png",
             ),
+            ("characters/knight/idle.png", "characters/knight/attack.png"),
             (
-                "Characters/Knight/chr_knight_idle.png",
-                "Characters/Knight/chr_knight_attack.png",
-            ),
-            (
-                "Environment/Terrain/Trees/env_trees_pines.png",
-                "Environment/Terrain/Trees/env_trees_pines_animated.png",
+                "terrain/trees/pines.png",
+                "terrain/trees/pines_animated.png",
             ),
         ] {
             assert_eq!(Style::for_path(still).ramp(), Style::for_path(sheet).ramp());

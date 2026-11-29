@@ -30,3 +30,5 @@ Choose **Start Game**. Build lumber camps in forests, farms on open ground, and 
 | Save / load | F5 / F9 |
 
 Saves are stored in `saves/greybrook.json`.
+
+See [Project layout](docs/project_layout.md) for directory and naming conventions. Asset licenses are in `licenses/`; audio credits are in [audio_sources.json](docs/audio_sources.json).
